@@ -14,8 +14,16 @@ npm run lint
 npm run build    # production build in .output/
 ```
 
-The build targets Cloudflare Workers by default. To build for another host, set
-`NITRO_PRESET` (for example `node-server`, `vercel` or `netlify`) before `npm run build`.
+## Hosting on GitHub Pages
+
+Every push to `main` builds the site as static files and publishes it with
+`.github/workflows/deploy.yml`. One-time setup: in the repo go to
+**Settings → Pages → Build and deployment → Source** and pick **GitHub Actions**.
+
+To try the static build locally: `npm run build:pages` (output in `dist/client`).
+
+`npm run build` instead builds a server for Cloudflare Workers. To target another host, set
+`NITRO_PRESET` (for example `node-server`, `vercel` or `netlify`) first.
 
 ## Built with
 

@@ -8,5 +8,13 @@ export function Soundtrack() {
     registerAudio(ref.current);
     return () => registerAudio(null);
   }, []);
-  return <audio ref={ref} src="/audio/song.mp3" loop preload="none" className="hidden" />;
+  return (
+    <audio
+      ref={ref}
+      src={`${import.meta.env.BASE_URL}audio/song.mp3`}
+      loop
+      preload="none"
+      className="hidden"
+    />
+  );
 }
