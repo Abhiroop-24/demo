@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="spot" cx="50%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#6b0f1a"/>
+      <stop offset="100%" stop-color="#0a0506"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" fill="url(#spot)"/>
+  <text x="32" y="47" text-anchor="middle" font-family="'Instrument Serif', 'Times New Roman', serif" font-size="44" font-style="italic" fill="#e8dccb">A</text>
+  <circle cx="49" cy="15" r="4" fill="#c1121f"/>
+</svg>

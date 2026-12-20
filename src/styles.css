@@ -1,0 +1,380 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "lenis/dist/lenis.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ * --popover colours dropdown, select, menu and popover panels and follows --card;
+ * --accent colours their highlighted item.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+  --font-sans: "JetBrains Mono", ui-monospace, monospace;
+  --font-hand: "Nanum Pen Script", cursive;
+  --color-ink: var(--ink);
+  --color-burgundy: var(--burgundy);
+  --color-wine: var(--wine);
+  --color-blood: var(--blood);
+  --color-bone: var(--bone);
+  --color-ash: var(--ash);
+  --color-paper: var(--paper);
+  --color-polaroid: var(--polaroid);
+  --color-undeveloped: var(--undeveloped);
+  --shadow-polaroid: var(--shadow-polaroid);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/*
+ * Archu palette. Only these six hues exist on the site:
+ * ink #0a0506, burgundy #4a0e17, wine #6b0f1a, blood #c1121f, bone #e8dccb, ash #8a7f76.
+ */
+:root {
+  color-scheme: dark;
+  --radius: 0px;
+  --ink: oklch(0.1245 0.0116 3.32);
+  --burgundy: oklch(0.2748 0.0892 17.14);
+  --wine: oklch(0.3438 0.1241 21.31);
+  --blood: oklch(0.5161 0.2019 25.94);
+  --bone: oklch(0.8995 0.0264 76.78);
+  --ash: oklch(0.6037 0.019 61.77);
+  /* Reel 06 only: warm paper #efe6d8, polaroid frame #fbf8f2, undeveloped film. */
+  --paper: oklch(0.9282 0.0211 79.09);
+  --polaroid: oklch(0.9798 0.0086 84.57);
+  --undeveloped: oklch(0.3237 0.0155 59.06);
+  /* The only shadow on the site: a polaroid lying on paper. */
+  --shadow-polaroid:
+    0 1px 1px color-mix(in oklab, var(--ink) 10%, transparent),
+    0 14px 26px -16px color-mix(in oklab, var(--ink) 42%, transparent);
+
+  --background: var(--ink);
+  --foreground: var(--bone);
+  --card: var(--ink);
+  --card-foreground: var(--bone);
+  --popover: var(--ink);
+  --popover-foreground: var(--bone);
+  --primary: var(--blood);
+  --primary-foreground: var(--bone);
+  --secondary: var(--burgundy);
+  --secondary-foreground: var(--bone);
+  --muted: var(--burgundy);
+  --muted-foreground: var(--ash);
+  --accent: var(--wine);
+  --accent-foreground: var(--bone);
+  --destructive: var(--blood);
+  --destructive-foreground: var(--bone);
+  --border: color-mix(in oklab, var(--bone) 22%, transparent);
+  --input: color-mix(in oklab, var(--bone) 22%, transparent);
+  --ring: var(--blood);
+  --chart-1: var(--blood);
+  --chart-2: var(--wine);
+  --chart-3: var(--burgundy);
+  --chart-4: var(--bone);
+  --chart-5: var(--ash);
+  --sidebar: var(--ink);
+  --sidebar-foreground: var(--bone);
+  --sidebar-primary: var(--blood);
+  --sidebar-primary-foreground: var(--bone);
+  --sidebar-accent: var(--wine);
+  --sidebar-accent-foreground: var(--bone);
+  --sidebar-border: color-mix(in oklab, var(--bone) 22%, transparent);
+  --sidebar-ring: var(--blood);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+    border-radius: 0;
+  }
+
+  html {
+    background-color: var(--color-background);
+    overscroll-behavior: none;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-mono);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-blood);
+    color: var(--color-bone);
+  }
+}
+
+/* Native cursor is replaced on desktop only; touch devices keep theirs. */
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* HUD / label type: mono 11px uppercase. */
+@utility hud-text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-ash);
+}
+
+/* Wrapper for line / character mask reveals. */
+@utility mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+@utility film-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 48%,
+    color-mix(in oklab, black var(--vignette, 55%), transparent) 100%
+  );
+}
+
+@utility film-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--color-bone) 0px,
+    var(--color-bone) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.04;
+}
+
+@keyframes blink-hard {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@utility blink {
+  animation: blink-hard 1s steps(1, end) infinite;
+}
+
+@keyframes scroll-line {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+@utility scroll-line {
+  animation: scroll-line 2.4s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+}
+
+/* Polaroid frame: the one place a shadow is allowed. */
+@utility polaroid-frame {
+  position: relative;
+  width: var(--pw);
+  aspect-ratio: 1 / 1.205;
+  background-color: var(--color-polaroid);
+  border: 1px solid color-mix(in oklab, var(--ink) 9%, transparent);
+  box-shadow: var(--shadow-polaroid);
+  color: var(--color-ink);
+}
+
+/* Hover lifts a travelling polaroid and cancels its tilt (--rz / --ry set per frame). */
+@utility polaroid-lift {
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: rotateZ(calc(var(--rz, 0deg) * -1)) rotateY(calc(var(--ry, 0deg) * -1)) scale(1.05);
+    }
+  }
+}
+
+@utility glow-blood {
+  background: radial-gradient(circle, color-mix(in oklab, var(--blood) 55%, transparent) 0%, transparent 68%);
+}
+
+@utility glow-bone {
+  background: radial-gradient(circle, color-mix(in oklab, var(--bone) 45%, transparent) 0%, transparent 68%);
+}
+
+@utility trail-blood {
+  background-image: repeating-linear-gradient(to right, var(--color-blood) 0 2px, transparent 2px 9px);
+}
+
+@utility trail-bone {
+  background-image: repeating-linear-gradient(to right, var(--color-bone) 0 2px, transparent 2px 9px);
+}
+
+/* Expanding ring that carries the colour back in reel 05. */
+@utility colour-wave {
+  background: radial-gradient(
+    circle,
+    transparent 46%,
+    color-mix(in oklab, var(--blood) 70%, transparent) 62%,
+    color-mix(in oklab, var(--blood) 25%, transparent) 68%,
+    transparent 71%
+  );
+}
+
+/* Inside an arcade screen: scanlines and darkened corners, like a curved tube. */
+@utility crt-overlay {
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 120% 115% at center, transparent 52%, color-mix(in oklab, black 78%, transparent) 100%),
+    repeating-linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--bone) 7%, transparent) 0px,
+      color-mix(in oklab, var(--bone) 7%, transparent) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  animation: crt-flicker 5s steps(1, end) infinite;
+}
+
+@keyframes crt-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  47% {
+    opacity: 0.86;
+  }
+  49% {
+    opacity: 1;
+  }
+  83% {
+    opacity: 0.92;
+  }
+  84% {
+    opacity: 1;
+  }
+}
+
+/* A column of punched holes down a ticket edge. */
+@utility ticket-perf {
+  background-image: radial-gradient(circle at center, var(--color-background) 3.5px, transparent 4px);
+  background-size: 10px 13px;
+  background-repeat: repeat-y;
+  background-position: center top;
+}
+
+/* Mono button used by the finale: sharp, 1px border. */
+@utility btn-mono {
+  display: inline-block;
+  border: 1px solid var(--color-bone);
+  padding: 0.8rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-bone);
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--color-bone);
+      color: var(--color-ink);
+    }
+  }
+}
+
+@utility btn-mono-red {
+  border-color: var(--color-blood);
+  background-color: var(--color-blood);
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--color-bone);
+    }
+  }
+}
